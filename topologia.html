@@ -1,0 +1,401 @@
+
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topología de Redes - Guía Interactiva</title>
+    <link rel="stylesheet" href="topologiaa.css">
+<script src="to.de.redes.js"></script>
+<link rel="icon" type="image/png" href="Icono.jpeg">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Topología de Redes</h1>
+            <p class="subtitle">Guía interactiva sobre las diferentes arquitecturas de red</p>
+        </header>
+
+        <!-- PÁGINA PRINCIPAL -->
+        <div id="page-main" class="page active">
+            <div style="padding: 2rem;">
+                <h2 style="color: #2c3e50; text-align: center; margin-bottom: 1rem;">📚 Introducción</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem auto; line-height: 1.6;">
+                    La <strong>topología de red</strong> se refiere a la disposición física o lógica de los dispositivos y las conexiones en una red de computadoras. Es uno de los aspectos fundamentales en el diseño de redes.
+                </p>
+
+                <div class="highlight" style="max-width: 800px; margin: 0 auto 3rem auto;">
+                    <strong>💡 Dato importante:</strong> La elección de la topología adecuada depende de factores como el tamaño de la red, el presupuesto disponible, los requisitos de rendimiento y la facilidad de mantenimiento.
+                </div>
+
+                <h3 style="text-align: center; color: #2c3e50; margin-bottom: 2rem;">Selecciona una topología para aprender más:</h3>
+
+                <div class="menu-grid">
+                    <div class="menu-card" onclick="showPage('bus')">
+                        <h2>🚌 Bus</h2>
+                        <p>Todos los dispositivos conectados a un cable central</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showPage('estrella')">
+                        <h2>⭐ Estrella</h2>
+                        <p>Dispositivos conectados a un nodo central</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showPage('anillo')">
+                        <h2>💍 Anillo</h2>
+                        <p>Dispositivos conectados en círculo cerrado</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showPage('malla')">
+                        <h2>🕸️ Malla</h2>
+                        <p>Cada dispositivo conectado a todos los demás</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showPage('arbol')">
+                        <h2>🌳 Árbol</h2>
+                        <p>Estructura jerárquica con niveles</p>
+                    </div>
+
+                    <div class="menu-card" onclick="showPage('hibrida')">
+                        <h2>🔀 Híbrida</h2>
+                        <p>Combina dos o más topologías</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn" onclick="showPage('comparacion')">📊 Ver Tabla Comparativa</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA BUS -->
+        <div id="page-bus" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>🚌 Topología de Bus</h2>
+                <div class="topology-card">
+                    <div class="diagram-box">
+                        <img src="topologia-bus.jpg" width="300" height="200"> 
+                    </div>
+                    <p>En la topología de bus, todos los dispositivos están conectados a un único cable central (backbone). Los datos viajan en ambas direcciones a lo largo del cable hasta que alcanzan su destino.</p>
+                </div>
+
+                <h3>Características</h3>
+                <ul>
+                    <li>Utiliza un cable coaxial como medio de transmisión</li>
+                    <li>Los terminadores se colocan en ambos extremos del cable</li>
+                    <li>Los datos se transmiten en forma de señales eléctricas</li>
+                    <li>Todos los dispositivos reciben los datos, pero solo el destinatario los procesa</li>
+                </ul>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Ventajas</h4>
+                        <ul>
+                            <li>Fácil de instalar y configurar</li>
+                            <li>Requiere menos cable que otras topologías</li>
+                            <li>Costo económico</li>
+                            <li>Ideal para redes pequeñas</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Desventajas</h4>
+                        <ul>
+                            <li>Si el cable principal falla, toda la red se cae</li>
+                            <li>Difícil de identificar problemas</li>
+                            <li>Rendimiento disminuye con muchos dispositivos</li>
+                            <li>Limitaciones de distancia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA ESTRELLA -->
+        <div id="page-estrella" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>⭐ Topología de Estrella</h2>
+                <div class="topology-card">
+                    <div class="diagram-box">
+                       <img src="topologia-de-estrella.webp" width="300" height="200"> 
+                    </div>
+                    <p>En esta topología, todos los dispositivos están conectados a un nodo central (switch o hub). Toda la comunicación pasa a través de este dispositivo central.</p>
+                </div>
+
+                <h3>Características</h3>
+                <ul>
+                    <li>Cada dispositivo tiene su propia conexión dedicada al nodo central</li>
+                    <li>El nodo central gestiona y controla todas las comunicaciones</li>
+                    <li>Es la topología más común en redes modernas</li>
+                    <li>Utiliza cables de par trenzado o fibra óptica</li>
+                </ul>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Ventajas</h4>
+                        <ul>
+                            <li>Fácil de instalar y configurar</li>
+                            <li>Fácil agregar o quitar dispositivos</li>
+                            <li>Falla de un nodo no afecta a otros</li>
+                            <li>Fácil detección de problemas</li>
+                            <li>Mejor rendimiento que bus</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Desventajas</h4>
+                        <ul>
+                            <li>Si el nodo central falla, toda la red cae</li>
+                            <li>Requiere más cable que topología bus</li>
+                            <li>Costo del dispositivo central</li>
+                            <li>El rendimiento depende del nodo central</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA ANILLO -->
+        <div id="page-anillo" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>💍 Topología de Anillo</h2>
+                <div class="topology-card">
+                    <div class="diagram-box">
+                         <img src="t.anillo.webp" width="300" height="200"> 
+                    </div>
+                    <p>Los dispositivos están conectados en un círculo cerrado. Los datos viajan en una dirección (o en ambas en anillo dual) alrededor del anillo hasta alcanzar su destino.</p>
+                </div>
+
+                <h3>Características</h3>
+                <ul>
+                    <li>Cada dispositivo está conectado a dos dispositivos vecinos</li>
+                    <li>Los datos viajan mediante un token (ficha)</li>
+                    <li>Puede ser unidireccional o bidireccional</li>
+                    <li>Tecnología utilizada: Token Ring, FDDI</li>
+                </ul>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Ventajas</h4>
+                        <ul>
+                            <li>No hay colisiones de datos</li>
+                            <li>Rendimiento predecible</li>
+                            <li>Todos los nodos tienen igual acceso</li>
+                            <li>Funciona bien bajo cargas pesadas</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Desventajas</h4>
+                        <ul>
+                            <li>Falla de un nodo puede afectar toda la red</li>
+                            <li>Difícil de configurar y reconfigurar</li>
+                            <li>Agregar o quitar nodos interrumpe la red</li>
+                            <li>Problemas difíciles de diagnosticar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA MALLA -->
+        <div id="page-malla" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>🕸️ Topología de Malla</h2>
+                <div class="topology-card">
+                    <div class="diagram-box">
+                         <img src="t.malla.webp" width="300" height="200"> 
+                    </div>
+                    <p>En una topología de malla, cada dispositivo está conectado a todos los demás dispositivos. Puede ser malla completa (todos conectados) o malla parcial (algunos conectados).</p>
+                </div>
+
+                <h3>Características</h3>
+                <ul>
+                    <li><strong>Malla completa:</strong> Cada nodo conectado a todos los demás</li>
+                    <li><strong>Malla parcial:</strong> Algunos nodos conectados entre sí</li>
+                    <li>Utiliza múltiples rutas de comunicación</li>
+                    <li>Común en redes WAN y backbone de internet</li>
+                </ul>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Ventajas</h4>
+                        <ul>
+                            <li>Altamente confiable y redundante</li>
+                            <li>Falla de un enlace no afecta la red</li>
+                            <li>Datos pueden tomar rutas alternativas</li>
+                            <li>Fácil de identificar fallas</li>
+                            <li>Alta seguridad</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Desventajas</h4>
+                        <ul>
+                            <li>Muy costosa de implementar</li>
+                            <li>Requiere gran cantidad de cable</li>
+                            <li>Instalación compleja</li>
+                            <li>Mantenimiento difícil</li>
+                            <li>Requiere muchos puertos de E/S</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA ÁRBOL -->
+        <div id="page-arbol" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>🌳 Topología de Árbol</h2>
+                <div class="topology-card">
+                    <div class="diagram-box">
+                         <img src="t.a" width="300" height="200"> 
+                    </div>
+                    <p>También conocida como topología jerárquica, combina características de las topologías de estrella y bus. Los grupos de redes en estrella están conectados a un bus lineal.</p>
+                </div>
+
+                <h3>Características</h3>
+                <ul>
+                    <li>Estructura jerárquica con niveles</li>
+                    <li>Nodo raíz en el nivel superior</li>
+                    <li>Los nodos secundarios se ramifican desde el nodo raíz</li>
+                    <li>Ideal para redes empresariales grandes</li>
+                </ul>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Ventajas</h4>
+                        <ul>
+                            <li>Fácil de expandar</li>
+                            <li>Fácil de gestionar y mantener</li>
+                            <li>Detección de errores simplificada</li>
+                            <li>Buena escalabilidad</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Desventajas</h4>
+                        <ul>
+                            <li>Si el nodo raíz falla, segmentos de la red caen</li>
+                            <li>Requiere mucho cable</li>
+                            <li>Más compleja que topología de estrella</li>
+                            <li>Costosa de implementar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA HÍBRIDA -->
+        <div id="page-hibrida" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>🔀 Topología Híbrida</h2>
+                <div class="topology-card">
+                    <div class="diagram-box">
+                         <img src="hibrida.jpg" width="300" height="200"> 
+                    </div>
+                    <p>Combina dos o más topologías diferentes. Por ejemplo, puede conectar varias topologías de estrella mediante una topología de bus o anillo.</p>
+                </div>
+
+                <h3>Características</h3>
+                <ul>
+                    <li>Flexible y escalable</li>
+                    <li>Puede adaptarse a diferentes necesidades</li>
+                    <li>Combina ventajas de múltiples topologías</li>
+                    <li>Común en redes grandes y empresariales</li>
+                </ul>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Ventajas</h4>
+                        <ul>
+                            <li>Muy flexible</li>
+                            <li>Escalable según necesidades</li>
+                            <li>Combina las mejores características</li>
+                            <li>Confiable</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Desventajas</h4>
+                        <ul>
+                            <li>Diseño complejo</li>
+                            <li>Costosa de implementar</li>
+                            <li>Mantenimiento difícil</li>
+                            <li>Requiere administración experta</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA COMPARACIÓN -->
+        <div id="page-comparacion" class="page">
+            <button class="btn btn-back" onclick="showPage('main')">← Volver al Inicio</button>
+            <div class="topology-content">
+                <h2>📊 Tabla Comparativa</h2>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Topología</th>
+                                <th>Costo</th>
+                                <th>Confiabilidad</th>
+                                <th>Escalabilidad</th>
+                                <th>Uso Común</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bus</strong></td>
+                                <td>Bajo</td>
+                                <td>Baja</td>
+                                <td>Limitada</td>
+                                <td>Redes pequeñas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estrella</strong></td>
+                                <td>Medio</td>
+                                <td>Alta</td>
+                                <td>Buena</td>
+                                <td>LANs modernas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anillo</strong></td>
+                                <td>Medio</td>
+                                <td>Media</td>
+                                <td>Limitada</td>
+                                <td>Token Ring, FDDI</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Malla</strong></td>
+                                <td>Alto</td>
+                                <td>Muy Alta</td>
+                                <td>Excelente</td>
+                                <td>WANs, Internet</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Árbol</strong></td>
+                                <td>Medio-Alto</td>
+                                <td>Alta</td>
+                                <td>Excelente</td>
+                                <td>Empresas grandes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Híbrida</strong></td>
+                                <td>Alto</td>
+                                <td>Alta</td>
+                                <td>Excelente</td>
+                                <td>Organizaciones grandes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Topología de Redes - Guía Interactiva</p>
+        </footer>
+    </div>
+</body>
+</html>
